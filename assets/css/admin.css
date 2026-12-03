@@ -1,0 +1,812 @@
+/* ═══════════════════════════════════════════
+   Skyline AI Pro — Enhanced Admin CSS
+   Linear-inspired dark-native design
+   ═══════════════════════════════════════════ */
+
+:root {
+    --sky-primary: #5e6ad2;
+    --sky-primary-dark: #4f46e5;
+    --sky-primary-light: #818cf8;
+    --sky-accent: #a855f7;
+    --sky-bg: #f7f8f8;
+    --sky-sidebar-bg: #ffffff;
+    --sky-card-bg: #ffffff;
+    --sky-text-main: #1a1a2e;
+    --sky-text-muted: #64748b;
+    --sky-text-light: #94a3b8;
+    --sky-border: rgba(0, 0, 0, 0.06);
+    --sky-border-strong: rgba(0, 0, 0, 0.1);
+    --sky-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --sky-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --sky-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --sky-success: #10b981;
+    --sky-error: #ef4444;
+    --sky-warning: #f59e0b;
+    --sky-info: #3b82f6;
+}
+
+/* ─── LAYOUT ─── */
+.sky-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: var(--sky-bg);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--sky-text-main);
+    margin: -20px -20px 0 -20px;
+}
+
+/* ─── SIDEBAR ─── */
+.sky-sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--sky-sidebar-bg);
+    border-right: 1px solid var(--sky-border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.sky-brand {
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--sky-border);
+}
+
+.sky-brand-logo {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-accent));
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(94, 106, 210, 0.3);
+}
+
+.sky-brand-text {
+    font-weight: 700;
+    font-size: 16px;
+    display: block;
+    color: var(--sky-text-main);
+    letter-spacing: -0.3px;
+}
+
+.sky-brand-ver {
+    font-size: 11px;
+    color: var(--sky-text-light);
+    font-weight: 500;
+}
+
+/* ─── NAVIGATION ─── */
+.sky-nav {
+    padding: 16px 12px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.sky-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    color: var(--sky-text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: all 0.15s ease;
+    font-weight: 500;
+    font-size: 13px;
+    position: relative;
+}
+
+.sky-nav-item:hover {
+    background: rgba(94, 106, 210, 0.06);
+    color: var(--sky-primary);
+}
+
+.sky-nav-item.active {
+    background: rgba(94, 106, 210, 0.08);
+    color: var(--sky-primary);
+    font-weight: 600;
+}
+
+.sky-nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background: var(--sky-primary);
+    border-radius: 0 2px 2px 0;
+}
+
+/* ─── SIDEBAR FOOTER ─── */
+.sky-sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--sky-border);
+    background: #fcfcfd;
+}
+
+.sky-save-btn {
+    width: 100%;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-primary-dark));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(94, 106, 210, 0.3);
+    margin-bottom: 16px;
+}
+
+.sky-save-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(94, 106, 210, 0.4);
+}
+
+.sky-brand-box {
+    text-align: center;
+    font-size: 11px;
+    color: var(--sky-text-light);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sky-brand-box .logo {
+    font-weight: 600;
+    color: var(--sky-text-muted);
+}
+
+/* ─── MAIN CONTENT ─── */
+.sky-main {
+    flex-grow: 1;
+    padding: 32px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sky-welcome h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--sky-text-main);
+    letter-spacing: -0.5px;
+}
+
+/* ─── CARDS ─── */
+.sky-card {
+    background: var(--sky-card-bg);
+    border: 1px solid var(--sky-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--sky-shadow-sm);
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+
+.sky-card:hover {
+    box-shadow: var(--sky-shadow-md);
+    border-color: var(--sky-border-strong);
+}
+
+.sky-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sky-text-main);
+    letter-spacing: -0.2px;
+}
+
+/* ─── STATS GRID ─── */
+.sky-stats-grid {
+    display: grid;
+    /* 六张卡固定两行、每行三张（用户定）；窄屏不断列，只缩小字号与内边距。 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.sky-stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--sky-border);
+    text-align: center;
+    position: relative;
+    /* 六张卡等高对齐：网格拉伸给等高，flex 纵向居中让数字与标签基线跨卡一致。 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.sky-stat-card:hover {
+    border-color: var(--sky-primary);
+    box-shadow: 0 4px 12px rgba(94, 106, 210, 0.1);
+    transform: translateY(-2px);
+}
+
+.sky-stat-val {
+    display: block;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--sky-primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.sky-stat-lbl {
+    font-size: 12px;
+    color: var(--sky-text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+
+/* 口径说明收进卡片 title 悬停提示；角标 ⓘ 只做“可悬停查看”的提示。 */
+.sky-stat-tip {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 12px;
+    color: var(--sky-text-muted);
+    cursor: help;
+    line-height: 1;
+}
+
+/* ─── HEALTH TABLE ─── */
+.sky-health-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sky-health-label {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sky-border);
+    color: var(--sky-text-muted);
+    font-size: 13px;
+}
+
+.sky-health-val {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sky-border);
+    text-align: right;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.sky-status-ok {
+    color: var(--sky-success);
+    background: rgba(16, 185, 129, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sky-status-error {
+    color: var(--sky-error);
+    background: rgba(239, 68, 68, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sky-status-warning {
+    color: var(--sky-warning);
+    background: rgba(245, 158, 11, 0.08);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ─── SETTINGS GRID ─── */
+.sky-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+.sky-setting-block {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--sky-border);
+    padding: 20px;
+    box-shadow: var(--sky-shadow-sm);
+}
+
+.sky-setting-header {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sky-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ─── FORM FIELDS ─── */
+.sky-field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    transition: background 0.15s ease;
+}
+
+.sky-field-row:hover {
+    background: rgba(94, 106, 210, 0.02);
+}
+
+.sky-field-row:last-child { border-bottom: none; }
+
+.sky-field-info {
+    flex: 1;
+    padding-right: 16px;
+}
+
+.sky-field-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--sky-text-main);
+    margin-bottom: 2px;
+}
+
+.sky-field-desc {
+    font-size: 11px;
+    color: var(--sky-text-light);
+    line-height: 1.4;
+}
+
+.sky-field-control {
+    width: 220px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.sky-field-input input,
+.sky-field-input select,
+.sky-field-input textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--sky-border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    background: white;
+}
+
+.sky-field-input input:focus,
+.sky-field-input select:focus,
+.sky-field-input textarea:focus {
+    outline: none;
+    border-color: var(--sky-primary);
+    box-shadow: 0 0 0 3px rgba(94, 106, 210, 0.15);
+}
+
+.sky-field-input textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* ─── SWITCH ─── */
+.sky-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.sky-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.sky-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 20px;
+}
+
+.sky-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.2s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+input:checked + .sky-slider {
+    background: linear-gradient(to right, var(--sky-primary), var(--sky-primary-light));
+}
+
+input:checked + .sky-slider:before {
+    transform: translateX(20px);
+}
+
+/* ─── STATUS BADGE ─── */
+.sky-status-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: var(--sky-text-muted);
+    font-weight: 600;
+}
+
+.sky-status-badge.active {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+/* ─── MODE SWITCH（图片同步方式：自动/手动两个单选项）─── */
+/* 选中态用 :has(input:checked)，不用 JS、不写死 active 类；:has 在
+   Chrome 105+ / Safari 15.4+ / Firefox 121+ 均已支持，旧浏览器回退
+   到原生单选圆点，功能不受影响。 */
+.sky-mode-switch {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sky-mode-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--sky-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sky-mode-opt:hover {
+    border-color: var(--sky-primary);
+}
+
+.sky-mode-opt:has(input:checked) {
+    border-color: var(--sky-primary);
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--sky-primary);
+}
+
+.sky-mode-opt input {
+    accent-color: var(--sky-primary);
+    margin: 0;
+}
+
+/* ─── SETTINGS ERRORS ─── */
+.settings-error {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.settings-error.updated {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #065f46;
+}
+
+.settings-error.error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #991b1b;
+}
+
+/* ─── LOG VIEWER ─── */
+#sky-log-content {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 8px;
+    max-height: 500px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    border: 1px solid var(--sky-border);
+}
+
+/* ─── PROMPT TABLE ─── */
+.sky-prompt-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sky-prompt-list th,
+.sky-prompt-list td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--sky-border);
+    font-size: 13px;
+}
+
+.sky-prompt-list th {
+    font-weight: 600;
+    color: var(--sky-text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+    .sky-settings-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sky-field-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .sky-field-control {
+        width: 100%;
+    }
+}
+
+@media (max-width: 782px) {
+    .sky-wrapper {
+        flex-direction: column;
+    }
+    
+    .sky-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .sky-nav {
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+        gap: 4px;
+    }
+    
+    .sky-nav-item {
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .sky-main {
+        padding: 20px;
+    }
+    
+    .sky-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .sky-stat-card {
+        padding: 14px 8px;
+    }
+
+    .sky-stat-val {
+        font-size: 24px;
+    }
+}
+
+/* ─── RESPONSIVE (≤480px) ─── */
+/* 注意顺序：必须放在 782px 断点之后，同等优先级下后写的规则才胜出。 */
+@media (max-width: 480px) {
+    .sky-main {
+        padding: 16px 12px;
+    }
+
+    .sky-welcome h2 {
+        font-size: 20px;
+    }
+
+    .sky-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .sky-stat-card {
+        padding: 10px 6px;
+    }
+
+    .sky-stat-val {
+        font-size: 20px;
+    }
+
+    .sky-stat-lbl {
+        font-size: 11px;
+    }
+
+    .sky-card {
+        padding: 16px;
+    }
+
+    .sky-field-control {
+        width: 100%;
+    }
+
+    /* 看板“系统健康度 + 更新历史”双栏网格是 admin.php 里的内联样式
+       (grid-template-columns: 1fr 1fr，无 class)，窄屏下改单列；内联样式
+       只能用 !important 覆盖（admin.php 不在本批修改范围内）。 */
+    .sky-main div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* 新建 Prompt 模板的“模板名称”输入框是内联固定宽 280px，
+       320px 视口下会顶出卡片；同上，只能用 !important 覆盖。 */
+    #new-prompt-name {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ═══════════════════════════════════════════
+   v2.2.0 收口：浏览器实拍七页排版修复
+   只追加、不改上面已有规则；本段规则都只针对本段注释里点名的元素。
+   ═══════════════════════════════════════════ */
+
+/* ── 1）数据看板 ── */
+/* 统计网格与下方口径小字之间的 24px 太空：收窄到 16px（口径 <p> 的
+   margin-bottom 已在 admin.php 里置 0，统计卡 → D2 表的总间距同步收紧）。 */
+.sky-stats-grid {
+    margin-bottom: 16px;
+}
+
+/* 健康表：标签列与数值列默认按基线对齐，数值换行（定时任务行、
+   GD 长标签）时标签就“飘”在第一行基线上、看着松散；统一改中线对齐。 */
+.sky-health-label,
+.sky-health-val {
+    vertical-align: middle;
+}
+
+/* 看板双栏网格里的两张卡自带 margin-bottom:20px，下一张卡还有
+   margin-top:20px，中间凭空多出 40px；网格内的卡去掉下边距，
+   只留卡片之间的 gap:20px。 */
+.sky-dashboard-grid > .sky-card {
+    margin-bottom: 0;
+}
+
+/* ── 1）/ 5）/ 7）各页末尾留白 ── */
+/* 每页最后一张卡自带 margin-bottom:20px，再叠 .sky-main 的 32px 下内边距，
+   页尾空 52px、看着像没收尾；只去掉每页最后一张卡的下边距。 */
+.sky-main > .sky-card:last-child {
+    margin-bottom: 0;
+}
+
+/* ── 2）/ 3）/ 4）/ 5）/ 6）设置页通用：字段行改上下堆叠 ── */
+/* 根因：两列网格里每块约 430–540px 宽，说明列只剩约 200px、控件列固定
+   220px——长说明被挤成窄条多行换行，长 URL/域名/模型名在 220px 框里看不全，
+   开关徽标又和说明挤在同一行。1024px 以下断点本来就是堆叠（见上面媒体查询），
+   这里把堆叠提前到桌面宽度：说明整行在上、控件整行在下，输入框接近整块宽，
+   开关自然与说明分行；只改布局，不改任何字段与保存逻辑。 */
+.sky-settings-grid .sky-field-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.sky-settings-grid .sky-field-info {
+    padding-right: 0;
+}
+
+.sky-settings-grid .sky-field-control {
+    width: 100%;
+}
+
+/* 堆叠后说明文字仍嫌密（原 line-height 1.4）：放开到 1.6。 */
+.sky-settings-grid .sky-field-desc {
+    line-height: 1.6;
+}
+
+/* ── 4）密钥字段：密码框 + 显示切换 + 已配置角标 ── */
+/* .sky-password-wrap 是 flex：输入框占满剩余宽，切换按钮与角标纵向居中、
+   贴着同一基线，不再各贴各的边。 */
+.sky-password-wrap {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.sky-password-wrap .sky-password-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.sky-password-wrap .sky-password-toggle {
+    flex: none;
+    white-space: nowrap;
+}
+
+.sky-password-wrap .sky-status-badge {
+    flex: none;
+}
+
+/* ── 5）搜索优化：内链关键词文本框网址不断行 ── */
+/* link_pairs 里每行是“词|网址”，默认软换行会把长网址在中段断开；
+   改不换行 + 横向滚动，一行一个词条、网址保持完整。 */
+.sky-tab-seo .sky-field-input textarea {
+    white-space: pre;
+    overflow-x: auto;
+}
+
+/* ── 7）系统日志 ── */
+/* 卡片标题里的操作按钮原来靠 float:right（flex 容器里 float 失效，
+   按钮贴着标题文字、又被误读成挤在卡片边缘）；flex 下用 margin-left:auto
+   推到右沿，与标题保持 gap 间距。admin.php 里四处按钮的内联 float /
+   margin-top:-4px 已同步去掉（日志清空、聊天清空、OSS/Redis 测试）。 */
+.sky-card-title .button {
+    margin-left: auto;
+    flex: none;
+}
+
+/* 日志 <pre> 本来是 pre-wrap（空格处可断行），但超长 token（URL、长路径）
+   不断行、只能横向滚动；overflow-wrap:anywhere 让长 token 也能在行内断开，
+   日志行按“自动换行”完整显示，不再只剩横向滚动条。 */
+#sky-log-content {
+    overflow-wrap: anywhere;
+}
+
+/* v2.2.9（WP.org 审核）：原 admin/class-skylaipr-admin.php 里直接输出的
+   <style> 块（小屏下仪表盘改为单列）移入此文件，随 wp_enqueue_style 加载。 */
+@media (max-width: 480px) { .sky-dashboard-grid { grid-template-columns: 1fr !important; } }
